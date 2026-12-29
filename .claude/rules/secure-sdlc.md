@@ -1,8 +1,8 @@
-<!-- Generated from ottuco/governance RUL-SD-003 version 1.0 (commit 3d3f48e). Do not edit here: change the standard. -->
+<!-- Generated from ottuco/governance RUL-SD-003 version 1.2 (commit fbd3d92). Do not edit here: change the standard. -->
 
 # Secure SDLC review rules
 
-## Every repository
+## Every code repository
 
 #### Input and output
 - Validate every input on the server: type, length, format and allowed values. Checks in the browser or app are a convenience, not a control. [6.2.4, A.8.28]
@@ -15,7 +15,8 @@
 - A new endpoint is closed by default, and access is granted explicitly. Hiding a button is not access control. [6.2.4, A.8.28]
 - Sessions and tokens expire, end on logout, and never travel in URLs. [6.2.4, A.8.28]
 #### Secrets and data
-- No secret, key, token or password in code, configuration files, fixtures, tests or logs. Read them from the secret store or the environment. [6.2.4, A.8.28]
+- Only sensitive values are secrets: passwords, secret keys, tokens, private keys and signing secrets. They are never in code, configuration files, fixtures, tests or logs. Read them from the secret store or the environment. [6.2.4, A.8.28]
+- Every other setting is written in the code with its real value, not in the secret store or an environment variable: hostnames, URLs, usernames, account and client IDs, access key IDs, bucket names, Sentry DSNs, feature flags. A public repository holds no internal hostname, username or account ID. [A.8.9]
 - Never log card data (full card number, CVV, PIN, track data), passwords, keys or tokens. Mask or tokenize personal data before it is logged. [6.2.4, A.8.28]
 - No real customer data or real card numbers in fixtures, tests, seed data, the sandbox or staging. [6.5.5, A.8.33]
 - Test accounts, test data and debug switches are removed before release. [6.5.6, A.8.33]
@@ -36,6 +37,14 @@
 - The pull request names its ticket, its security impact and how to roll it back. [6.5.1, A.8.32]
 - A change marked significant does not merge until a security reviewer has approved its pre-release security review. [6.5.1, A.8.26]
 - Changes to sign-in, permissions, cryptography, payment flows or outside connections are reviewed by someone trained in secure coding. [6.2.3.1, A.8.28]
+
+## Code comments
+
+- A comment or docstring says only what the code cannot show: a constraint, a trap, a required order, a security reason, a limit or a unit. It never repeats the code, a name or a type, and no code is left commented out. [A.8.28]
+- It is true today and one to three lines long. No history: no ticket or pull request numbers, no dates, no "used to". References that explain the rule stay: a bank's guide, an RFC, a library issue, a CVE, a standard's clause. [A.8.28]
+- A change to code or to a value updates or deletes every comment that describes it, in the same pull request. [A.8.28]
+- A temporary workaround says what ends it. [A.8.28]
+- Comments that tools read (noqa, nosemgrep, shellcheck, "Managed by") stay exactly as the tool needs them. [A.8.28]
 
 ## Python
 
