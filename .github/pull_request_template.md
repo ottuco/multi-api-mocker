@@ -11,13 +11,13 @@
 **How it was tested:**
 
 - [ ] Automated tests added or updated
-- [ ] Tested on staging or the sandbox
+- [ ] Tested on dev, staging or the sandbox
 
 **Before you ask for review:**
 
 - [ ] No secrets, real customer data or real card numbers in the change
-- [ ] Security gate findings fixed, or accepted with the reason written here
+- [ ] Security gate or infrastructure check findings fixed, or accepted with the reason written here
 - [ ] If a ticket is marked significant, the security review answers are in this description
 - [ ] For a release: test accounts, test data and debug settings removed
 
-<!-- Generated from ottuco/governance RUL-SD-003 version 1.0 (commit 3d3f48e). Do not edit here: change the standard. -->
+<!-- Generated from ottuco/governance RUL-SD-003 version 1.2 (commit fbd3d92). Do not edit here: change the standard. -->
